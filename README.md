@@ -3,8 +3,6 @@
 A terminal IRC client with TLS, SASL login, mIRC colours, highlights, tab
 completion, daily logs, and auto-reconnect that puts you back in your channels.
 
-![screenshot](docs/screenshot.png)
-
 ## Install
 
 Needs Python 3.11 or newer.
