@@ -64,7 +64,5 @@ and passwords you send to services are redacted.
 
 ```sh
 pip install -e ".[dev]"
-pytest                        # about 145 tests, about 10 s, no network needed
+pytest                       
 ```
-
-See [DESIGN.md](DESIGN.md) for the architecture and design decisions.
