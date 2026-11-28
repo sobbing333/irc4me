@@ -1,0 +1,103 @@
+Screen {
+    layout: vertical;
+}
+
+#main {
+    height: 1fr;
+}
+
+#buffers {
+    width: 22;
+    border: none;
+    border-right: tall $panel;
+    background: $surface;
+    scrollbar-size-vertical: 1;
+}
+
+#center {
+    width: 1fr;
+}
+
+#topic {
+    height: 1;
+    padding: 0 1;
+    background: $panel;
+    color: $text;
+}
+
+#logs {
+    height: 1fr;
+}
+
+MessageLog {
+    height: 1fr;
+    background: $background;
+    border: none;
+    padding: 0 0 0 1;
+    scrollbar-gutter: stable;
+    scrollbar-size-vertical: 1;
+    overflow-x: hidden;
+}
+
+#nicks {
+    width: 20;
+    border: none;
+    border-left: tall $panel;
+    background: $surface;
+    scrollbar-size-vertical: 1;
+}
+
+#status {
+    height: 1;
+    padding: 0 1;
+    background: $panel;
+    color: $text-muted;
+}
+
+#input {
+    height: 1;
+    border: none;
+    padding: 0 1;
+    background: $background;
+}
+
+#input:focus {
+    border: none;
+}
+
+SideList > .option-list--option-highlighted {
+    background: $accent 40%;
+    text-style: bold;
+}
+
+PasteScreen {
+    align: center middle;
+}
+
+#paste-dialog {
+    width: 80%;
+    max-width: 100;
+    height: auto;
+    padding: 1 2;
+    border: thick $accent;
+    background: $surface;
+}
+
+#paste-title {
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+#paste-preview {
+    color: $text-muted;
+    margin-bottom: 1;
+}
+
+#paste-buttons {
+    height: auto;
+    align-horizontal: right;
+}
+
+#paste-buttons Button {
+    margin-left: 2;
+}
