@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "irc4me"
+version = "0.1.1"
+description = "A terminal IRC client with TLS, SASL and a pane-based UI"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    # Pinned to the range the test suite runs against: Textual changes APIs
+    # between major versions, and irc4me/ui relies on a few RichLog and Input
+    # details (resize handling, paste events). Widen only after testing.
+    "textual>=8.2,<9",
+    "platformdirs>=4.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+irc4me = "irc4me.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+irc4me = ["ui/*.tcss", "config.example.toml"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
