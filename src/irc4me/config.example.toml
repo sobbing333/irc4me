@@ -1,0 +1,61 @@
+# irc4me configuration. Copy to ~/.config/irc4me/config.toml (Linux),
+# ~/Library/Application Support/irc4me/config.toml (macOS) or
+# %LOCALAPPDATA%\irc4me\config.toml (Windows), or run `irc4me --init-config`.
+
+[server]
+host = "irc.libera.chat"
+port = 6697
+tls = true
+tls_verify = true
+# name = "Libera"                 # label for the server buffer and log folder (default: host)
+# tls_certfile = "~/.config/irc4me/client.pem"   # client certificate, for SASL EXTERNAL
+# tls_keyfile = ""                # if the key is not inside tls_certfile
+# Server password (PASS), mainly for bouncers like ZNC/soju. Same three options as SASL below.
+# password_env = "IRC4ME_SERVER_PASSWORD"
+
+[identity]
+nick = "yournick"
+alt_nicks = ["yournick_", "yournick__"]
+username = "yournick"
+realname = "irc4me user"
+
+[sasl]
+# "plain" (account + password), "external" (client certificate) or "none".
+mechanism = "plain"
+username = "youraccount"
+# Where the password comes from; the first one set wins:
+# password_command = "pass show irc/libera"       # any password manager CLI
+password_env = "IRC4ME_SASL_PASSWORD"               # an environment variable
+# password = "..."                                 # plain text: chmod 600 this file!
+# If authentication fails, disconnect rather than continuing unidentified.
+required = true
+
+[channels]
+# "#channel" or "#channel key" for channels with a key.
+autojoin = ["#irc4me-test"]
+
+[ui]
+theme = "textual-dark"          # any Textual theme: textual-light, nord, gruvbox, dracula, ...
+timestamp_format = "%H:%M"
+nick_column_width = 12
+show_join_part = true
+highlight_words = []            # extra words that count as mentions
+bell_on_highlight = true
+notify_highlights = true        # pop-up toast when you're mentioned in another buffer
+mouse = true                    # false = native terminal text selection without holding Shift
+scrollback = 2000               # lines kept per buffer
+ignore = []                     # "nick" or "nick!user@host" globs, e.g. "*!*@spam.example"
+
+[logging]
+enabled = true
+# directory = "~/irclogs"       # default: ~/.local/share/irc4me/logs (platform data dir)
+# raw_log = "~/irc4me-raw.log"   # every protocol line, for debugging (passwords redacted)
+
+[advanced]
+quit_message = "irc4me"
+reconnect = true
+reconnect_max_delay = 300
+flood_burst = 5                 # lines sent at once before throttling starts
+flood_interval = 2.0            # seconds per line after that
+ping_interval = 90
+ping_timeout = 120
